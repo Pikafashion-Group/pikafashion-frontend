@@ -31,7 +31,7 @@ export default function PersonalInformationSection({
           className,
         )}
       >
-        {/* Top Header Row: Title & Edit Button */}
+        {/* Fila superior: título y botón de edición */}
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-base font-semibold text-gray-800 sm:text-lg dark:text-white/90">
             Información personal
@@ -49,7 +49,7 @@ export default function PersonalInformationSection({
           </Button>
         </div>
 
-        {/* Profile Pic & Basic Meta */}
+        {/* Foto de perfil y datos básicos */}
         <div className="mt-2 flex items-center gap-4 sm:gap-6">
           <Avatar className="size-16 shrink-0 sm:size-20">
             {profileData.avatarUrl && (
@@ -76,7 +76,7 @@ export default function PersonalInformationSection({
           </div>
         </div>
 
-        {/* Details & Social Links Grid */}
+        {/* Cuadrícula de detalles y enlaces sociales */}
         <div className="mt-2 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col gap-6">
             <InfoField label="Nombre" value={profileData.firstName} />
@@ -98,7 +98,7 @@ export default function PersonalInformationSection({
         </div>
       </Card>
 
-      {/* Edit Personal Information Dialog */}
+      {/* Diálogo para editar información personal */}
       <EditPersonalInfoDialog
         isOpen={isDialogOpen}
         onOpenChange={setIsDialogOpen}

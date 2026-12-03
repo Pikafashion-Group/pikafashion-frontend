@@ -82,23 +82,23 @@ function ToggleGroupItem({
       data-spacing={context.spacing}
       className={cn(
         "shrink-0 hover:relative hover:z-1 focus-visible:relative focus-visible:z-10 aria-pressed:relative aria-pressed:z-10 data-pressed:relative data-pressed:z-10",
-        // Connected item styling when spacing is 0
+        // Estilo de elementos conectados cuando el espaciado es 0.
         "group-data-[spacing=0]/toggle-group:rounded-none",
-        // Horizontal orientation - corner rounding
+        // Redondeo de esquinas en orientación horizontal.
         "group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-s-[10px] group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-e-[10px]",
         "data-[size=sm]:group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-s-lg data-[size=sm]:group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-e-lg",
         "data-[size=xs]:group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-s-lg data-[size=xs]:group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-e-lg",
         "data-[size=icon-sm]:group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-s-lg data-[size=icon-sm]:group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-e-lg",
         "data-[size=icon-xs]:group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-s-lg data-[size=icon-xs]:group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-e-lg",
-        // Horizontal orientation - outline border deduplication (RTL-aware)
+        // Evita duplicar bordes en orientación horizontal (compatible con RTL).
         "group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:border-s-0",
-        // Vertical orientation - corner rounding
+        // Redondeo de esquinas en orientación vertical.
         "group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-[10px] group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-[10px]",
         "data-[size=sm]:group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-lg data-[size=sm]:group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg",
         "data-[size=xs]:group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-lg data-[size=xs]:group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg",
         "data-[size=icon-sm]:group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-lg data-[size=icon-sm]:group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg",
         "data-[size=icon-xs]:group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-lg data-[size=icon-xs]:group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg",
-        // Vertical orientation - outline border deduplication
+        // Evita duplicar bordes en orientación vertical.
         "group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:border-t-0",
         toggleVariants({
           variant: resolvedVariant,

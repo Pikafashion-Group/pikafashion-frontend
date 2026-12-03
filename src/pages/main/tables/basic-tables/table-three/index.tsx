@@ -39,7 +39,7 @@ export default function TableThree({
 
   const totalPages = Math.max(1, table.getPageCount());
 
-  // Keep pagination pageSize synced if itemsPerPage changes
+  // Mantiene sincronizado el tamaño de página si cambia itemsPerPage.
   useEffect(() => {
     setPagination((prev) => {
       if (prev.pageSize === itemsPerPage) return prev;
@@ -47,7 +47,7 @@ export default function TableThree({
     });
   }, [itemsPerPage]);
 
-  // Keep pageIndex within valid bounds when filtered results or data count change
+  // Mantiene pageIndex dentro de los límites válidos si cambian los resultados filtrados o la cantidad de datos.
   useEffect(() => {
     if (pagination.pageIndex >= totalPages) {
       setPagination((prev) => ({

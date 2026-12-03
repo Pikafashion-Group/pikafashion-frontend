@@ -41,7 +41,7 @@ export function subscribeToNotifications(onChange: () => void) {
   };
 }
 
-/** Stores a real module event once per dedupeKey. */
+/** Guarda una sola vez cada evento real del módulo según su clave de deduplicación. */
 export function publishNotification(notification: NewNotification) {
   if (!notification.href.startsWith("/") || notification.href.startsWith("//")) return false;
   const current = readStoredNotifications();

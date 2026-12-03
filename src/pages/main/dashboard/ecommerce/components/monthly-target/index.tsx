@@ -30,7 +30,7 @@ export default function MonthlyTarget() {
         track: {
           background: theme === "dark" ? "#1E2640" : "#E4E7EC",
           strokeWidth: "100%",
-          margin: 5, // margin is in pixels
+          margin: 5, // El margen se expresa en píxeles.
         },
         dataLabels: {
           name: {

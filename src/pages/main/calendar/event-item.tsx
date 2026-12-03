@@ -11,7 +11,7 @@ const CalendarEventItem: React.FC<CalendarEventItemProps> = ({ eventInfo }) => {
     eventInfo.event.extendedProps?.calendar || "primary"
   ).toLowerCase();
 
-  // Color mappings
+  // Correspondencias de colores.
   const colorMap: Record<
     string,
     { bg: string; dot: string; title: string; time: string }

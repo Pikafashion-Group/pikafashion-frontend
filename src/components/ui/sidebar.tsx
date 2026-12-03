@@ -25,9 +25,9 @@ import { useLocation } from "react-router";
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
-const SIDEBAR_WIDTH = "18.125rem"; // 290px — matches w-72.5
+const SIDEBAR_WIDTH = "18.125rem"; // 290 px: coincide con w-72.5.
 const SIDEBAR_WIDTH_MOBILE = "18.125rem";
-const SIDEBAR_WIDTH_ICON = "5.625rem"; // 90px — matches w-22.5
+const SIDEBAR_WIDTH_ICON = "5.625rem"; // 90 px: coincide con w-22.5.
 const SIDEBAR_KEYBOARD_SHORTCUT = "b";
 
 type SidebarContextProps = {
@@ -71,8 +71,8 @@ function SidebarProvider({
   const [isHovered, setIsHovered] = React.useState(false);
   const { pathname } = useLocation();
 
-  // This is the internal state of the sidebar.
-  // We use openProp and setOpenProp for control from outside the component.
+  // Este es el estado interno de la barra lateral.
+  // Usamos openProp y setOpenProp para controlarla desde fuera del componente.
   const [_open, _setOpen] = React.useState(defaultOpen);
   const open = openProp ?? _open;
   const setOpen = React.useCallback(
@@ -84,23 +84,23 @@ function SidebarProvider({
         _setOpen(openState);
       }
 
-      // This sets the cookie to keep the sidebar state.
+      // Guarda el estado de la barra lateral en una cookie.
       document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
     },
     [setOpenProp, open],
   );
 
-  // Helper to toggle the sidebar.
+  // Función auxiliar para alternar la barra lateral.
   const toggleSidebar = React.useCallback(() => {
     return isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open);
   }, [isMobile, setOpen, setOpenMobile]);
 
-  // Close mobile sidebar on route change
+  // Cierra la barra lateral móvil al cambiar de ruta.
   React.useEffect(() => {
     setOpenMobile(false);
   }, [pathname]);
 
-  // Adds a keyboard shortcut to toggle the sidebar.
+  // Añade un atajo de teclado para alternar la barra lateral.
   React.useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (
@@ -116,8 +116,8 @@ function SidebarProvider({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [toggleSidebar]);
 
-  // We add a state so that we can do data-state="expanded" or "collapsed".
-  // This makes it easier to style the sidebar with Tailwind classes.
+  // Añadimos un estado para poder usar data-state="expanded" o "collapsed".
+  // Esto facilita aplicar estilos a la barra lateral con clases de Tailwind.
   const state = open ? "expanded" : "collapsed";
 
   const contextValue = React.useMemo<SidebarContextProps>(
@@ -190,7 +190,7 @@ function Sidebar({
     setIsHovered,
   } = useSidebar();
 
-  // When hovered on collapsed desktop sidebar, temporarily act as expanded
+  // Al pasar el cursor sobre la barra lateral de escritorio contraída, se expande temporalmente.
   const effectiveState =
     !isMobile && isHovered && state === "collapsed" ? "expanded" : state;
 
@@ -245,7 +245,7 @@ function Sidebar({
       data-side={side}
       data-slot="sidebar"
     >
-      {/* This is what handles the sidebar gap on desktop */}
+      {/* Este elemento reserva el espacio de la barra lateral en escritorio. */}
       <div
         data-slot="sidebar-gap"
         className={cn(
@@ -262,7 +262,7 @@ function Sidebar({
         data-side={side}
         className={cn(
           "fixed inset-y-0 z-50 hidden h-svh w-(--sidebar-width) transition-[inset,width] duration-300 ease-in-out data-[side=left]:inset-s-0 data-[side=left]:group-data-[collapsible=offcanvas]/sidebar:-inset-s-(--sidebar-width) data-[side=right]:inset-e-0 data-[side=right]:group-data-[collapsible=offcanvas]/sidebar:-inset-e-(--sidebar-width) xl:flex",
-          // Adjust the padding for floating and inset variants.
+          // Ajusta el relleno de las variantes flotante e insertada.
           variant === "floating" || variant === "inset"
             ? "p-2 group-data-[collapsible=icon]/sidebar:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
             : "border-gray-200 group-data-[collapsible=icon]/sidebar:w-(--sidebar-width-icon) group-data-[side=left]/sidebar:border-e group-data-[side=right]/sidebar:border-s dark:border-gray-800",
@@ -639,7 +639,7 @@ function SidebarMenuSkeleton({
 }: React.ComponentProps<"div"> & {
   showIcon?: boolean;
 }) {
-  // Random width between 50 to 90%.
+  // Ancho aleatorio entre el 50 % y el 90 %.
   const [width] = React.useState(() => {
     return `${Math.floor(Math.random() * 40) + 50}%`;
   });

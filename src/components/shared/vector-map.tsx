@@ -251,7 +251,7 @@ export function VectorMap({
         ...(onDestroyed ? { onDestroyed } : {}),
       });
 
-      // Compatibility helpers for custom zoom buttons
+      // Funciones auxiliares de compatibilidad para los botones de zoom personalizados.
       if (typeof mapInstance.setScale !== "function") {
         mapInstance.setScale = function (
           scale: number,
@@ -305,7 +305,7 @@ export function VectorMap({
         try {
           mapInstance.destroy();
         } catch {
-          // ignore
+          // Ignorar este error.
         }
       }
       if (node) {

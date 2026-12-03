@@ -34,7 +34,7 @@ export default function SignInFormFields() {
   });
 
   const handleFormSubmit = async (_data: SignInFormData) => {
-    // handle submit action
+    // Gestiona el envío del formulario.
   };
 
   return (

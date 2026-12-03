@@ -18,7 +18,7 @@ export function ComponentCard({
   const descText = description || desc;
   return (
     <div className="rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/3">
-      {/* Card Header */}
+      {/* Encabezado de la tarjeta */}
       <div className="px-6 py-5">
         <h3 className="text-base font-medium text-gray-800 dark:text-white/90">
           {title}
@@ -30,7 +30,7 @@ export function ComponentCard({
         )}
       </div>
 
-      {/* Card Body */}
+      {/* Cuerpo de la tarjeta */}
       <div
         className={cn(
           "space-y-6 border-t border-gray-100 p-4 sm:p-6 dark:border-gray-800",

@@ -104,12 +104,12 @@ layer(base);
 }
 
 /*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+  El color de borde predeterminado cambió a `currentColor` en Tailwind CSS v4,
+  por eso añadimos estos estilos de compatibilidad para conservar la apariencia
+  que tenía con Tailwind CSS v3.
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
+  Si en algún momento quitamos estos estilos, debemos añadir una utilidad de
+  color de borde explícita a cada elemento que dependa de estos valores.
 */
 @layer base {
   *,
@@ -203,12 +203,12 @@ layer(base);
 }
 
 @utility no-scrollbar {
-  /* Chrome, Safari and Opera */
+  /* Chrome, Safari y Opera */
   &::-webkit-scrollbar {
     display: none;
   }
 
-  -ms-overflow-style: none; /* IE and Edge */
+  -ms-overflow-style: none; /* IE y Edge */
   scrollbar-width: none; /* Firefox */
 }
 
@@ -231,7 +231,7 @@ layer(base);
 }
 
 @layer utilities {
-  /* For Remove Date Icon */
+  /* Para quitar el icono de fecha */
   input[type="date"]::-webkit-inner-spin-button,
   input[type="time"]::-webkit-inner-spin-button,
   input[type="date"]::-webkit-calendar-picker-indicator,
@@ -241,7 +241,7 @@ layer(base);
   }
 }
 
-/* third-party libraries CSS */
+/* Estilos CSS de bibliotecas de terceros */
 .apexcharts-legend-text {
   @apply ps-5! text-gray-700! dark:text-gray-400!;
 }
@@ -625,7 +625,7 @@ span.flatpickr-weekday,
   }
 }
 
-/* Code Editor */
+/* Editor de código */
 code[class*="language-"],
 pre[class*="language-"] {
   text-shadow: none;
@@ -682,7 +682,7 @@ pre[class*="language-"].line-numbers {
   @apply ps-[2.8em]!;
 }
 
-/* Sidebar accordion animation using CSS Grid */
+/* Animación del acordeón de la barra lateral con CSS Grid */
 .menu-accordion {
   display: grid;
   grid-template-rows: 0fr;
@@ -696,7 +696,7 @@ pre[class*="language-"].line-numbers {
   min-height: 0;
 }
 
-/* Sidebar Three */
+/* Barra lateral tres */
 @utility docs-menu-item {
   @apply block rounded-lg px-3 py-1.5 text-sm transition-colors duration-150;
 }
@@ -721,7 +721,7 @@ pre[class*="language-"].line-numbers {
   @apply border-transparent text-gray-500 hover:border-gray-800 hover:text-gray-800 dark:text-gray-400 dark:hover:border-gray-400 dark:hover:text-gray-200;
 }
 
-/* Sidebar Six */
+/* Barra lateral seis */
 @utility nav-icon-item {
   @apply flex size-10 items-center justify-center rounded-full;
 }
@@ -734,7 +734,7 @@ pre[class*="language-"].line-numbers {
   @apply border border-transparent text-gray-500 hover:border-gray-200 hover:bg-white hover:text-brand-500 dark:text-gray-400 dark:hover:border-gray-800 dark:hover:bg-gray-900 dark:hover:text-brand-500;
 }
 
-/* Map two */
+/* Mapa dos */
 #mapTwo .jvectormap-container {
   @apply bg-transparent!;
 }
@@ -774,7 +774,7 @@ pre[class*="language-"].line-numbers {
   box-shadow: none !important;
 }
 
-/* Customer Pin-Point Map */
+/* Mapa de puntos de clientes */
 #mapCustomerPinPoint .jvm-region.jvm-element,
 #mapCustomerPinPoint .jvectormap-region.jvm-element,
 #mapCustomerPinPoint .jvectormap-region.jvectormap-element {
@@ -829,7 +829,7 @@ pre[class*="language-"].line-numbers {
   stroke: #1f2937 !important;
 }
 
-/* Customer map markers: solid filled circles with white ring */
+/* Marcadores del mapa de clientes: círculos rellenos con un borde blanco */
 #mapCustomerPinPoint .jvm-marker.jvm-element,
 #mapCustomerPinPoint .jvectormap-marker.jvectormap-element {
   fill: #465fff !important;
@@ -847,7 +847,7 @@ pre[class*="language-"].line-numbers {
   @apply size-5 cursor-pointer appearance-none rounded-full border-2 border-brand-500 bg-white shadow-xs;
 }
 
-/* FullCalendar Style Overrides */
+/* Ajustes de estilo de FullCalendar */
 :root {
   --fc-classic-border: var(--color-gray-200);
 }
@@ -870,7 +870,7 @@ pre[class*="language-"].line-numbers {
   @apply text-white!;
 }
 
-/* Update year view to show bookmark trigger */
+/* Actualiza la vista anual para mostrar el control de marcador */
 .custom-calendar.fc-multimonth [role="gridcell"] > .fc-g2,
 .custom-calendar .fc-multimonth [role="gridcell"] > .fc-g2,
 .custom-calendar.fc-multimonth [role="gridcell"] > .fc-GV,
@@ -883,7 +883,7 @@ pre[class*="language-"].line-numbers {
   flex-basis: 0 !important;
 }
 
-/* Ensure FullCalendar offscreen measurement probe stays offscreen */
+/* Mantiene fuera de pantalla el elemento de medición de FullCalendar */
 .custom-calendar .fc-oV,
 .fc-oV {
   position: absolute !important;
@@ -903,7 +903,7 @@ pre[class*="language-"].line-numbers {
     top: auto !important;
   }
 
-  /* Month Title sticks below the dashboard AppHeader (56px) */
+  /* El título del mes queda fijo debajo del encabezado del panel (56 px). */
   .custom-calendar:has(.fc-multimonth) [role="grid"] [id*="month-"],
   .custom-calendar .fc-multimonth [role="grid"] [id*="month-"],
   .custom-calendar.fc-multimonth [role="grid"] [id*="month-"],
@@ -917,7 +917,7 @@ pre[class*="language-"].line-numbers {
     @apply bg-white! dark:bg-gray-900!;
   }
 
-  /* Day Header (SUN MON TUE...) sticks directly below the Month Title */
+  /* El encabezado de días (DOM LUN MAR...) queda fijo debajo del título del mes. */
   .custom-calendar:has(.fc-multimonth)
     [role="grid"]
     [role="row"]:has([role="columnheader"]),
@@ -947,7 +947,7 @@ pre[class*="language-"].line-numbers {
     @apply bg-gray-50! dark:bg-gray-900!;
   }
 
-  /* Reset FullCalendar margin math to avoid whitespace gaps */
+  /* Restablece los márgenes de FullCalendar para evitar espacios en blanco. */
   .custom-calendar:has(.fc-multimonth) [role="grid"] > div,
   .custom-calendar .fc-multimonth [role="grid"] > div,
   .custom-calendar.fc-multimonth [role="grid"] > div,
@@ -959,7 +959,7 @@ pre[class*="language-"].line-numbers {
     @apply my-0!;
   }
 
-  /* Remove inner month border and border radius on small devices */
+  /* Quita el borde y el redondeo interiores del mes en dispositivos pequeños. */
   .custom-calendar:has(.fc-multimonth) [role="grid"] > div:last-child,
   .custom-calendar .fc-multimonth [role="grid"] > div:last-child,
   .custom-calendar.fc-multimonth [role="grid"] > div:last-child,

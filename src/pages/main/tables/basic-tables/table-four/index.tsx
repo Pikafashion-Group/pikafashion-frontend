@@ -60,7 +60,7 @@ export default function TableFour({
       <div className="custom-scrollbar max-w-full overflow-x-auto">
         <div className="min-w-full">
           <Table>
-            {/* Table Header */}
+            {/* Encabezado de la tabla */}
             <TableHeader className="border-y border-gray-100 dark:border-gray-800">
               <TableRow>
                 <TableCell
@@ -84,7 +84,7 @@ export default function TableFour({
               </TableRow>
             </TableHeader>
 
-            {/* Table Body */}
+            {/* Cuerpo de la tabla */}
             <TableBody className="divide-y divide-gray-100 dark:divide-gray-800">
               {data.map((campaign) => (
                 <CampaignRow key={campaign.id} campaign={campaign} />

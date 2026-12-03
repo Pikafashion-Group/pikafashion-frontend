@@ -7,6 +7,7 @@ export interface ProductPdfCatalog {
 }
 
 const apiBase = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
+export const MAX_CATALOG_SIZE_BYTES = 50 * 1024 * 1024;
 const DEFAULT_TIMEOUT_MS = 30_000;
 const UPLOAD_TIMEOUT_MS = 120_000;
 
@@ -25,7 +26,7 @@ class CatalogApiError extends Error {
 export function toUserMessage(error: unknown): string {
   if (error instanceof CatalogApiError) {
     if (error.timedOut) return "La solicitud tardó demasiado. Revisa tu conexión e inténtalo de nuevo.";
-    if (error.status === 413) return "El PDF supera el tamaño máximo permitido (20 MB).";
+    if (error.status === 413) return "El PDF supera el tamaño máximo permitido (50 MB).";
     if (error.status === 401 || error.status === 403) return "No tienes permiso para esta operación. Revisa la configuración de Supabase.";
     if (error.status === 404) return "No se encontró el catálogo.";
     return error.message || "No fue posible completar la operación.";

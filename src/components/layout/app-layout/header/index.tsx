@@ -44,7 +44,7 @@ export default function AppHeader() {
   return (
     <header className="sticky top-0 z-50 flex w-full shrink-0 border-gray-200 bg-white xl:border-b dark:border-gray-800 dark:bg-gray-900">
       <div className="flex grow flex-col items-center justify-between xl:flex-row xl:px-6">
-        {/* Left side content */}
+        {/* Contenido del lado izquierdo */}
         <div className="flex w-full items-center justify-between gap-2 border-b border-gray-200 px-3 py-3 sm:gap-4 xl:justify-normal xl:border-b-0 xl:px-0 xl:py-4 dark:border-gray-800">
           <Button
             variant="outline"
@@ -107,7 +107,7 @@ export default function AppHeader() {
           </div>
         </div>
 
-        {/* Right side content */}
+        {/* Contenido del lado derecho */}
         <div
           className={cn(
             "flex w-full items-center justify-between gap-4 px-5 py-4 shadow-theme-md xl:flex xl:justify-end xl:px-0 xl:shadow-none",

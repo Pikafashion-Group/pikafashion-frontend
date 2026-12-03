@@ -24,7 +24,7 @@ export function getOwnerProfile(): OwnerProfile {
       };
     }
   } catch {
-    // Use the supplied owner details if browser storage is unavailable.
+    // Usa los datos proporcionados del propietario si el almacenamiento del navegador no está disponible.
   }
 
   return defaultOwnerProfile;

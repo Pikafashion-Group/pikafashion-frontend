@@ -30,13 +30,13 @@ const badgeVariants = cva(
       },
     },
     compoundVariants: [
-      // Ghost size overrides
+      // Ajustes de tamaño para la variante fantasma.
       {
         variant: "ghost",
         className:
           "px-0 py-0 [&:has(>svg:first-child)]:ps-0 [&:has(>svg:last-child)]:pe-0",
       },
-      // Primary
+      // Principal
       {
         variant: "light",
         color: "primary",
@@ -54,7 +54,7 @@ const badgeVariants = cva(
         color: "primary",
         className: "text-brand-500 dark:text-brand-400",
       },
-      // Success
+      // Éxito
       {
         variant: "light",
         color: "success",
@@ -90,7 +90,7 @@ const badgeVariants = cva(
         color: "error",
         className: "text-red-600 dark:text-red-500",
       },
-      // Warning
+      // Advertencia
       {
         variant: "light",
         color: "warning",
@@ -108,7 +108,7 @@ const badgeVariants = cva(
         color: "warning",
         className: "text-amber-600 dark:text-orange-400",
       },
-      // Info
+      // Información
       {
         variant: "light",
         color: "info",
@@ -126,7 +126,7 @@ const badgeVariants = cva(
         color: "info",
         className: "text-sky-500",
       },
-      // Gray
+      // Gris
       {
         variant: "light",
         color: "gray",
@@ -144,7 +144,7 @@ const badgeVariants = cva(
         color: "gray",
         className: "text-gray-700 dark:text-gray-300",
       },
-      // Light (alias)
+      // Claro (alias)
       {
         variant: "light",
         color: "light",
@@ -161,7 +161,7 @@ const badgeVariants = cva(
         color: "light",
         className: "text-gray-700 dark:text-gray-300",
       },
-      // Dark (alias)
+      // Oscuro (alias)
       {
         variant: "light",
         color: "dark",

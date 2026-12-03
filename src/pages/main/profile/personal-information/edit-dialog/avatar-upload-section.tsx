@@ -45,7 +45,7 @@ export default function AvatarUploadSection({
             </AvatarFallback>
           </Avatar>
 
-          {/* Overlaid Camera Button */}
+          {/* Botón de cámara superpuesto */}
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}

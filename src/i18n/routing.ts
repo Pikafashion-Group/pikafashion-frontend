@@ -1,14 +1,7 @@
-export const routing = {
-  locales: ["en", "ar", "es", "de"] as const,
-  defaultLocale: "es",
-} as const;
+export const routing = { locales: ["es"], defaultLocale: "es" } as const;
 
-export type Locale = (typeof routing.locales)[number];
+export type Locale = "es";
 
-export const isLocale = (v: unknown): v is Locale =>
-  routing.locales.includes(v as Locale);
+export const isLocale = (value: unknown): value is Locale => value === "es";
 
-const RTL_LOCALES: readonly Locale[] = ["ar"];
-
-/** Kept here (not in languages.ts) so config.ts doesn't pull in the icon barrel. */
-export const isRtl = (locale: Locale): boolean => RTL_LOCALES.includes(locale);
+export const isRtl = (_locale: Locale): boolean => false;

@@ -4,7 +4,6 @@ import {
   DatabaseIcon,
   GearIcon,
   LayoutGridIcon,
-  TruckDeliveryIcon,
 } from "@/icons";
 import type { NavItem } from "./types";
 

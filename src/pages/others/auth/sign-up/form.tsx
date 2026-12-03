@@ -37,7 +37,7 @@ export default function SignUpFormFields() {
   });
 
   const handleFormSubmit = async (_data: SignUpFormData) => {
-    // handle submit action
+    // Gestiona el envío del formulario.
   };
 
   return (

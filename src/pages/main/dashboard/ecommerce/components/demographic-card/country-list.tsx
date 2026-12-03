@@ -4,7 +4,7 @@ import { demographicData } from "./data";
 export default function CountryList() {
   const t = useTranslations("ecommerce.demographic");
 
-  // Only display the top 2 countries in the list
+  // Muestra solo los dos primeros países de la lista.
   const topCountries = demographicData.slice(0, 3);
 
   return (

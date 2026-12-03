@@ -19,7 +19,7 @@ export default function DropzoneInput() {
   );
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
-  // Keep a ref pointing to latest files for unmount cleanup
+  // Mantiene una referencia a los archivos más recientes para limpiar al desmontar.
   const filesRef = useRef<FileWithPreview[]>(files);
   useEffect(() => {
     filesRef.current = files;
@@ -53,7 +53,7 @@ export default function DropzoneInput() {
     setIsPreviewOpen(true);
   };
 
-  // Revoke all object URLs only when unmounting to prevent memory leaks
+  // Revoca las URL de objeto al desmontar para evitar fugas de memoria.
   useEffect(() => {
     return () => {
       filesRef.current.forEach((file) => {
@@ -105,12 +105,12 @@ export default function DropzoneInput() {
         <input {...getInputProps()} />
 
         <div className="flex flex-col items-center">
-          {/* Circular Upload Icon */}
+          {/* Icono circular de carga */}
           <div className="mb-4 flex size-17 items-center justify-center rounded-full bg-gray-200 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
             <UploadIcon className="size-7 text-current" />
           </div>
 
-          {/* Heading */}
+          {/* Título */}
           <h4 className="mb-2 text-xl font-semibold text-gray-800 dark:text-white/90">
             {isDragReject
               ? "File type not supported"
@@ -121,21 +121,21 @@ export default function DropzoneInput() {
                   : "Drop File Here"}
           </h4>
 
-          {/* Subtitle */}
+          {/* Subtítulo */}
           <p className="mb-4 max-w-72.5 text-sm text-gray-700 dark:text-gray-400">
             {isDragReject
               ? "Only PNG, JPG, WebP, and SVG images up to 5MB are allowed"
               : "Drag and drop your PNG, JPG, WebP, SVG images here or browse"}
           </p>
 
-          {/* Browse Action */}
+          {/* Acción para explorar archivos */}
           <span className="text-sm font-medium text-brand-500 underline hover:text-brand-600">
             Browse File
           </span>
         </div>
       </div>
 
-      {/* Uploaded Images Preview Gallery */}
+      {/* Galería de vistas previas de imágenes cargadas */}
       {files.length > 0 && (
         <div className="mt-6 space-y-4">
           <div className="flex items-center justify-between">
@@ -162,7 +162,7 @@ export default function DropzoneInput() {
                 key={`${file.name}-${file.lastModified}`}
                 className="group relative overflow-hidden rounded-xl border border-gray-200 bg-white shadow-theme-xs transition hover:shadow-theme-sm dark:border-gray-800 dark:bg-gray-900"
               >
-                {/* Image Preview Container */}
+                {/* Contenedor de vista previa de imagen */}
                 <div className="relative aspect-4/3 w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
                   {file.preview ? (
                     <img
@@ -176,7 +176,7 @@ export default function DropzoneInput() {
                     </div>
                   )}
 
-                  {/* Hover Action Overlay */}
+                  {/* Capa de acciones al pasar el cursor */}
                   <div className="absolute inset-0 flex items-center justify-center gap-2 bg-gray-900/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     {file.preview && (
                       <button
@@ -201,7 +201,7 @@ export default function DropzoneInput() {
                   </div>
                 </div>
 
-                {/* File Metadata */}
+                {/* Metadatos del archivo */}
                 <div className="p-3">
                   <p
                     className="truncate text-xs font-medium text-gray-800 dark:text-white/90"
@@ -219,7 +219,7 @@ export default function DropzoneInput() {
         </div>
       )}
 
-      {/* Image Preview Dialog */}
+      {/* Diálogo de vista previa de imagen */}
       <Dialog open={isPreviewOpen} onOpenChange={setIsPreviewOpen}>
         <DialogContent className="max-w-2xl p-6 sm:p-8">
           {previewImage && (

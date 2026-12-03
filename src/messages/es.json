@@ -131,11 +131,6 @@
                                   "variants03":  "Variantes 03",
                                   "variants04":  "Variantes 04",
                                   "variants05":  "Variantes 05"
-                              },
-                    "widget":  {
-                                   "title":  "Pikafashion Group",
-                                   "description":  "Gestiona tu negocio desde un espacio claro y organizado.",
-                                   "purchasePlan":  "Ir al resumen"
                                }
                 },
     "header":  {
@@ -149,7 +144,6 @@
                          "editProfile":  "Editar perfil",
                          "accountSettings":  "Configuración de la cuenta",
                          "support":  "Soporte",
-                         "language":  "Idioma",
                          "signOut":  "Cerrar sesión"
                      },
     "ecommerce":  {
@@ -159,18 +153,18 @@
                                       "orders":  "Pedidos"
                                   },
                       "months":  {
-                                     "jan":  "Jan",
+                                     "jan":  "Ene",
                                      "feb":  "Feb",
                                      "mar":  "Mar",
-                                     "apr":  "Apr",
+                                     "apr":  "Abr",
                                      "may":  "May",
                                      "jun":  "Jun",
                                      "jul":  "Jul",
-                                     "aug":  "Aug",
+                                     "aug":  "Ago",
                                      "sep":  "Sep",
                                      "oct":  "Oct",
                                      "nov":  "Nov",
-                                     "dec":  "Dec"
+                                     "dec":  "Dic"
                                  },
                       "monthlySales":  {
                                            "title":  "Ventas mensuales",

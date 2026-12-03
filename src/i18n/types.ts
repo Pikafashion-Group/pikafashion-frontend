@@ -1,8 +1,8 @@
-import type en from "@/messages/en.json"; // type-only, zero bundle cost
+import type es from "@/messages/es.json";
 
-export type Messages = typeof en;
+export type Messages = typeof es;
 
-/** Every dot-path in Messages that points to an object (= a valid namespace). */
+/** Cada ruta separada por puntos en Messages que apunta a un objeto (un espacio de nombres válido). */
 type NamespacePaths<T, P extends string = ""> = {
   [K in keyof T & string]: T[K] extends Record<string, unknown>
     ? `${P}${K}` | NamespacePaths<T[K], `${P}${K}.`>

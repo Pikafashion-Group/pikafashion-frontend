@@ -34,7 +34,7 @@ export default function RecentOrders() {
       </div>
       <div className="max-w-full overflow-x-auto">
         <Table>
-          {/* Table Header */}
+          {/* Encabezado de la tabla */}
           <TableHeader className="border-y border-gray-100 dark:border-gray-800">
             <TableRow>
               <TableCell
@@ -64,7 +64,7 @@ export default function RecentOrders() {
             </TableRow>
           </TableHeader>
 
-          {/* Table Body */}
+          {/* Cuerpo de la tabla */}
           <TableBody className="divide-y divide-gray-100 dark:divide-gray-800">
             {recentOrdersData.map((order) => (
               <OrderRow key={order.id} order={order} />

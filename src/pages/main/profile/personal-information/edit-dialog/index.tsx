@@ -120,7 +120,7 @@ export default function EditPersonalInfoDialog({
 
               <SocialLinksFields register={register} errors={errors} />
 
-              {/* Footer Actions */}
+              {/* Acciones del pie */}
               <div className="flex flex-col-reverse justify-end gap-3 pt-3 sm:flex-row">
                 <Button
                   type="button"

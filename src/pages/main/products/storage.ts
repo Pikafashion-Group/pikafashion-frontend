@@ -81,7 +81,7 @@ function migrateLegacyProducts(): ProductCatalog {
       localStorage.removeItem(LEGACY_PRODUCTS_KEY);
     }
   } catch {
-    // Keep the legacy value untouched if it cannot be parsed or migrated.
+    // Conserva intacto el valor anterior si no se puede analizar o migrar.
   }
 
   return catalog;

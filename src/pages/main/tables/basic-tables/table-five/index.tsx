@@ -41,7 +41,7 @@ export default function TableFive({
 
       <div className="-mx-4 overflow-x-auto sm:-mx-6">
         <Table>
-          {/* Table Header */}
+          {/* Encabezado de la tabla */}
           <TableHeader className="border-y border-gray-100 dark:border-gray-800">
             <TableRow>
               <TableCell
@@ -77,7 +77,7 @@ export default function TableFive({
             </TableRow>
           </TableHeader>
 
-          {/* Table Body */}
+          {/* Cuerpo de la tabla */}
           <TableBody className="divide-y divide-gray-100 dark:divide-gray-800">
             {data.map((order) => (
               <OrderRow key={order.id} order={order} />

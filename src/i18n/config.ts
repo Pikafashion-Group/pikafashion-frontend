@@ -1,44 +1,27 @@
 import i18n from "i18next";
-import LanguageDetector from "i18next-browser-languagedetector";
 import ICU from "i18next-icu";
-import resourcesToBackend from "i18next-resources-to-backend";
 import { initReactI18next } from "react-i18next";
 
-import { isLocale, isRtl, routing } from "./routing";
+import es from "../messages/es.json";
 
-const syncDocument = (lng: string) => {
-  const locale = isLocale(lng) ? lng : routing.defaultLocale;
-  document.documentElement.lang = locale;
-  document.documentElement.dir = isRtl(locale) ? "rtl" : "ltr";
-};
+document.documentElement.lang = "es";
+document.documentElement.dir = "ltr";
 
-i18n.on("languageChanged", syncDocument);
-
-i18n
+void i18n
   .use(ICU)
-  .use(LanguageDetector)
-  .use(
-    // Vite code-splits one chunk per locale JSON.
-    resourcesToBackend((lng: string) => import(`../messages/${lng}.json`)),
-  )
   .use(initReactI18next)
   .init({
-    lng: routing.defaultLocale,
-    supportedLngs: [...routing.locales],
-    fallbackLng: routing.defaultLocale,
-    load: "languageOnly", // "en-US" -> "en"
+    lng: "es",
+    supportedLngs: ["es"],
+    fallbackLng: "es",
+    resources: { es: { translation: es } },
     ns: ["translation"],
     defaultNS: "translation",
     keySeparator: ".",
-    nsSeparator: false, // keys/values may contain ":"
+    nsSeparator: false, // Las claves y los valores pueden contener ":".
     returnNull: false,
     returnObjects: false,
-    interpolation: { escapeValue: false }, // React already escapes
-    detection: {
-      order: ["localStorage"],
-      lookupLocalStorage: "locale",
-      caches: ["localStorage"],
-    },
+    interpolation: { escapeValue: false }, // React ya escapa el contenido.
     react: { useSuspense: true },
   });
 

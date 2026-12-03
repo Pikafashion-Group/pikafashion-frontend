@@ -12,13 +12,13 @@ export default defineConfig([
     files: ["**/*.{ts,tsx}"],
     extends: [
       js.configs.recommended,
-      tseslint.configs.recommended, // non-type-aware only; Oxlint owns type-aware
-      reactHooks.configs.flat.recommended, // keeps the newer v7 compiler-based rules
+      tseslint.configs.recommended, // Solo reglas sin análisis de tipos; Oxlint se encarga de las reglas con tipos.
+      reactHooks.configs.flat.recommended, // Mantiene las reglas del compilador de la versión 7.
       reactRefresh.configs.vite,
     ],
     languageOptions: { ecmaVersion: "latest", globals: globals.browser },
   },
-  // MUST be last: disables every rule already enabled in .oxlintrc.json
+  // DEBE ir al final: desactiva todas las reglas ya habilitadas en .oxlintrc.json.
   ...oxlint.buildFromOxlintConfigFile("./.oxlintrc.json", {
     typeAware: true,
   }),

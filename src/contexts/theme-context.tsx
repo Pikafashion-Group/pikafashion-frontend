@@ -10,8 +10,8 @@ type ThemeMode = "light" | "dark" | "auto";
 type ResolvedTheme = "light" | "dark";
 
 type ThemeContextType = {
-  theme: ResolvedTheme; // Resolved theme actually active ("light" or "dark")
-  themeMode: ThemeMode; // The configured preference ("light", "dark", or "auto")
+  theme: ResolvedTheme; // Tema resuelto que está activo ("light" o "dark").
+  themeMode: ThemeMode; // Preferencia configurada ("light", "dark" o "auto").
   setThemeMode: (mode: ThemeMode) => void;
   toggleTheme: () => void;
 };

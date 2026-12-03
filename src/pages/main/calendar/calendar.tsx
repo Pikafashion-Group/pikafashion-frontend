@@ -1,8 +1,7 @@
 "use client";
 
 import { useTheme } from "@/contexts";
-import { isRtl } from "@/i18n/languages";
-import type { Locale } from "@/i18n/routing";
+import { isRtl, type Locale } from "@/i18n/routing";
 import type {
   DateSelectInfo,
   DayCellInfo,
@@ -207,7 +206,7 @@ export default function Calendar() {
           ]}
           initialView="dayGridMonth"
           direction={isRtlLayout ? "rtl" : "ltr"}
-          // Toolbar Header configuration
+          // Configuración del encabezado de la barra de herramientas.
           headerToolbar={{
             start: "prev,next addEventButton",
             center: "title",
@@ -250,7 +249,7 @@ export default function Calendar() {
                 "rounded-lg! border-0! bg-brand-500! px-3! sm:px-4! py-2! sm:py-2.5! text-xs! sm:text-sm! font-medium! text-white hover:bg-brand-600! focus:shadow-none! w-auto!",
             },
           }}
-          // View configurations
+          // Configuración de las vistas.
           views={{
             multiMonthYear: {
               multiMonthMaxColumns: 3,
@@ -462,7 +461,7 @@ export default function Calendar() {
                 "border-0! bg-gray-50! text-xs! font-medium! text-gray-500! dark:border-0! dark:bg-gray-900! dark:text-gray-400!",
             },
           }}
-          // Body configuration
+          // Configuración del cuerpo.
           height="auto"
           borderless={true}
           viewClass="border-t! border-b-0! border-x-0! border-gray-200! bg-transparent! dark:border-gray-800! dark:bg-transparent!"

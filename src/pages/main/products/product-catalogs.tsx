@@ -1,11 +1,10 @@
-﻿import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { DownloadIcon, FileIcon, PlusIcon, TrashBinIcon, UploadIcon } from "@/icons";
 import { useEffect, useState } from "react";
-import { deleteProductCatalog, getProductCatalogUrl, listProductCatalogs, saveProductCatalog, toUserMessage, updateProductCatalogDetails, type ProductPdfCatalog } from "./catalogs-api";
+import { deleteProductCatalog, getProductCatalogUrl, listProductCatalogs, MAX_CATALOG_SIZE_BYTES, saveProductCatalog, toUserMessage, updateProductCatalogDetails, type ProductPdfCatalog } from "./catalogs-api";
 
-const MAX_FILE_SIZE = 20 * 1024 * 1024;
 const CATEGORIES = ["Juguetes íntimos", "Lencería"];
 
 export default function ProductCatalogs() {
@@ -36,19 +35,19 @@ export default function ProductCatalogs() {
     setMessage("");
     if (!selected) { setFile(null); return; }
     if (selected.type !== "application/pdf" || !selected.name.toLocaleLowerCase().endsWith(".pdf")) { setFile(null); setMessage("Selecciona un archivo PDF."); return; }
-    if (selected.size > MAX_FILE_SIZE) { setFile(null); setMessage("El PDF no puede superar los 20 MB."); return; }
+    if (selected.size > MAX_CATALOG_SIZE_BYTES) { setFile(null); setMessage("El PDF no puede superar los 50 MB."); return; }
     setFile(selected);
   };
 
   const save = async () => {
     if (!name.trim()) { setMessage("Escribe el nombre del catálogo."); return; }
     if (!file && !editing) { setMessage("Selecciona el archivo PDF del catálogo."); return; }
-    if (file && file.size > MAX_FILE_SIZE) { setMessage("El PDF no puede superar los 20 MB."); return; }
+    if (file && file.size > MAX_CATALOG_SIZE_BYTES) { setMessage("El PDF no puede superar los 50 MB."); return; }
     setSaving(true);
     try {
       if (file) await saveProductCatalog(file, name.trim(), category, editing?.id);
       else if (editing && (editing.name !== name.trim() || editing.category !== category)) {
-        // Metadata-only edits reuse the current PDF without uploading a replacement.
+        // Los cambios solo de metadatos reutilizan el PDF actual sin cargar un reemplazo.
         await updateProductCatalogDetails(editing.id, name.trim(), category);
       }
       await refresh(); setOpen(false); setMessage("");
@@ -84,9 +83,9 @@ export default function ProductCatalogs() {
     </section>
 
     <Dialog open={open} onOpenChange={setOpen}><DialogContent className="sm:max-w-lg"><DialogHeader><DialogTitle>{editing ? "Reemplazar catálogo" : "Cargar catálogo PDF"}</DialogTitle><DialogDescription>El catálogo se guarda de forma independiente; sus páginas no crean productos.</DialogDescription></DialogHeader>
-      <div className="space-y-4"><label className="block space-y-1.5"><span className="text-sm font-medium">Nombre</span><Input value={name} maxLength={120} onChange={(event) => setName(event.target.value)} placeholder="Ej. Catálogo de juguetes" /></label><label className="block space-y-1.5"><span className="text-sm font-medium">Categoría</span><select value={category} onChange={(event) => setCategory(event.target.value)} className="h-11 w-full rounded-[10px] border border-gray-300 bg-white px-3 text-sm dark:border-gray-700 dark:bg-gray-900">{CATEGORIES.map((item) => <option key={item}>{item}</option>)}</select></label><label className="block space-y-1.5"><span className="text-sm font-medium">Archivo PDF {editing && "(opcional para reemplazar)"}</span><Input type="file" accept="application/pdf,.pdf" onChange={(event) => chooseFile(event.target.files?.[0])} /><span className="text-xs text-gray-500">PDF, máximo 20 MB. {file?.name ?? (editing ? "Conserva el archivo actual si no seleccionas otro." : "")}</span></label></div>
+      <div className="space-y-4"><label className="block space-y-1.5"><span className="text-sm font-medium">Nombre</span><Input value={name} maxLength={120} onChange={(event) => setName(event.target.value)} placeholder="Ej. Catálogo de juguetes" /></label><label className="block space-y-1.5"><span className="text-sm font-medium">Categoría</span><select value={category} onChange={(event) => setCategory(event.target.value)} className="h-11 w-full rounded-[10px] border border-gray-300 bg-white px-3 text-sm dark:border-gray-700 dark:bg-gray-900">{CATEGORIES.map((item) => <option key={item}>{item}</option>)}</select></label><label className="block space-y-1.5"><span className="text-sm font-medium">Archivo PDF {editing && "(opcional para reemplazar)"}</span><Input type="file" accept="application/pdf,.pdf" onChange={(event) => chooseFile(event.target.files?.[0])} /><span className="text-xs text-gray-500">PDF, máximo 50 MB. {file?.name ?? (editing ? "Conserva el archivo actual si no seleccionas otro." : "")}</span></label></div>
       {message && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{message}</p>}{saving && file && <p role="status" className="text-sm text-brand-600 dark:text-brand-300">Subiendo…</p>}<DialogFooter><Button variant="outline" disabled={saving} onClick={() => setOpen(false)}>Cancelar</Button><Button disabled={saving} onClick={() => void save()}>{saving ? file ? "Subiendo…" : "Guardando…" : editing ? "Guardar cambios" : "Cargar catálogo"}</Button></DialogFooter>
     </DialogContent></Dialog>
-    <Dialog open={Boolean(previewUrl)} onOpenChange={(value) => { if (!value) setPreviewUrl(""); }}><DialogContent className="h-[90dvh] max-w-5xl p-3 sm:p-5"><DialogHeader><DialogTitle>Vista previa del catálogo</DialogTitle></DialogHeader>{previewUrl && <iframe title="Vista previa del catálogo PDF" src={previewUrl} className="min-h-0 w-full flex-1 rounded-lg border border-gray-200 dark:border-gray-700" />}</DialogContent></Dialog>
+    <Dialog open={Boolean(previewUrl)} onOpenChange={(value) => { if (!value) setPreviewUrl(""); }}><DialogContent className="grid-rows-[auto_minmax(0,1fr)] h-[90dvh] max-w-5xl p-3 sm:p-5"><DialogHeader><DialogTitle>Vista previa del catálogo</DialogTitle></DialogHeader>{previewUrl && <iframe title="Vista previa del catálogo PDF" src={previewUrl} className="h-full min-h-[480px] w-full rounded-lg border border-gray-200 dark:border-gray-700" />}</DialogContent></Dialog>
   </>;
 }

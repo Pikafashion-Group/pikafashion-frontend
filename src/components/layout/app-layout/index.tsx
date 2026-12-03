@@ -16,7 +16,7 @@ export default function AppLayout({
   const isAiRoute =
     pathname.startsWith("/ai-chat") || pathname.startsWith("/ai-settings");
 
-  // Route-specific styles for the main content container
+  // Estilos específicos de ruta para el contenedor del contenido principal.
   const getRouteSpecificStyles = () => {
     if (isAiRoute) {
       return "flex-1 min-h-0 flex flex-col";

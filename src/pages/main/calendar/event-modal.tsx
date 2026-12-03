@@ -104,7 +104,7 @@ export default function CalendarEventModal({
     initialDatesRef.current = { eventStartDate, eventEndDate };
   }, [eventStartDate, eventEndDate]);
 
-  // Initialize and tear down flatpickr instances when modal is open
+  // Inicializa y destruye las instancias de flatpickr mientras el diálogo está abierto.
   useEffect(() => {
     if (!isOpen) {
       if (startPickerRef.current) {
@@ -170,7 +170,7 @@ export default function CalendarEventModal({
     };
   }, [isOpen]);
 
-  // Keep flatpickr dates in sync if eventStartDate/eventEndDate changes externally
+  // Mantiene sincronizadas las fechas de flatpickr si eventStartDate/eventEndDate cambian externamente.
   useEffect(() => {
     if (startPickerRef.current && eventStartDate) {
       startPickerRef.current.setDate(eventStartDate, false);
@@ -219,7 +219,7 @@ export default function CalendarEventModal({
         className="overflow-visible border-none bg-transparent p-0 shadow-none sm:max-w-175"
       >
         <Card className="relative w-full rounded-3xl border border-gray-200 bg-white p-6 shadow-theme-lg sm:p-11 dark:border-gray-800 dark:bg-[#1E2635]">
-          {/* Top-end circular close button (Figma large design) */}
+          {/* Botón circular de cierre en la esquina superior derecha (diseño grande de Figma) */}
           <DialogClose
             render={
               <Button
@@ -233,7 +233,7 @@ export default function CalendarEventModal({
             }
           />
 
-          {/* Title and subtitle */}
+          {/* Título y subtítulo */}
           <div className="flex flex-col gap-2">
             <DialogTitle className="text-title-lg leading-8 font-semibold text-gray-800 sm:text-2xl dark:text-white/90">
               Add / Edit Event
@@ -244,12 +244,12 @@ export default function CalendarEventModal({
             </DialogDescription>
           </div>
 
-          {/* Form fields */}
+          {/* Campos del formulario */}
           <form
             onSubmit={handleSubmit}
             className="mt-6 space-y-5 sm:mt-8 sm:space-y-6"
           >
-            {/* Event Title */}
+            {/* Título del evento */}
             <div>
               <Label
                 htmlFor="event-title"
@@ -265,7 +265,7 @@ export default function CalendarEventModal({
               />
             </div>
 
-            {/* Event Color */}
+            {/* Color del evento */}
             <div>
               <Label className="mb-3 block text-sm font-medium text-gray-700 sm:mb-4 dark:text-gray-300">
                 Event Color
@@ -292,7 +292,7 @@ export default function CalendarEventModal({
               </RadioGroup>
             </div>
 
-            {/* Enter Start Date */}
+            {/* Introducir fecha de inicio */}
             <div>
               <Label
                 htmlFor="event-start-date"
@@ -310,7 +310,7 @@ export default function CalendarEventModal({
               />
             </div>
 
-            {/* Enter End Date */}
+            {/* Introducir fecha de finalización */}
             <div>
               <Label
                 htmlFor="event-end-date"
@@ -328,7 +328,7 @@ export default function CalendarEventModal({
               />
             </div>
 
-            {/* Action buttons (Small: 2 columns full-width, Large: right-aligned) */}
+            {/* Botones de acción (en pantallas pequeñas: dos columnas a todo el ancho; en grandes: alineados a la derecha) */}
             <div className="grid grid-cols-2 gap-3 pt-2 sm:flex sm:justify-end sm:pt-4">
               <Button
                 type="button"

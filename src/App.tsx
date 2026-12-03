@@ -23,27 +23,27 @@ import { Route, Routes } from "react-router";
 export default function App() {
   return (
     <Routes>
-      {/* Dashboard Layout */}
+      {/* Diseño del panel principal */}
       <Route element={<AppLayout />}>
         <Route index element={<EcommercePage />} />
         <Route path="/products" element={<ProductsPage />} />
         <Route path="/inventory" element={<InventoryPage />} />
         <Route path="/orders" element={<BusinessModule title="Pedidos" description="Da seguimiento a los pedidos de clientes." />} />
 
-        {/* Others Page */}
+        {/* Otras páginas */}
         <Route path="/profile" element={<MyProfilePage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/settings/security" element={<SettingsPage />} />
         <Route path="/calendar" element={<CalendarPage />} />
         <Route path="/blank" element={<BlankPage />} />
 
-        {/* Forms */}
+        {/* Formularios */}
         <Route path="/form-elements" element={<FormElementsPage />} />
 
-        {/* Tables */}
+        {/* Tablas */}
         <Route path="/basic-tables" element={<BasicTablesPage />} />
 
-        {/* Ui Elements */}
+        {/* Elementos de interfaz */}
         <Route path="/alerts" element={<Alerts />} />
         <Route path="/avatars" element={<Avatars />} />
         <Route path="/badge" element={<Badges />} />
@@ -51,22 +51,22 @@ export default function App() {
         <Route path="/images" element={<Images />} />
         <Route path="/videos" element={<Videos />} />
 
-        {/* Charts */}
+        {/* Gráficas */}
         <Route path="/line-chart" element={<LineChartPage />} />
         <Route path="/bar-chart" element={<BarChartPage />} />
       </Route>
 
-      {/* Auth Layout */}
+      {/* Diseño de autenticación */}
       <Route element={<AuthLayout />}>
         <Route path="/signin" element={<SignInPage />} />
         <Route path="/signup" element={<SignUpPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
       </Route>
 
-      {/* Full-width / Error / Status Pages */}
+      {/* Páginas de ancho completo, error y estado */}
       <Route path="/error-404" element={<Error404Page />} />
 
-      {/* Fallback Route */}
+      {/* Ruta alternativa */}
       <Route path="*" element={<Error404Page />} />
     </Routes>
   );

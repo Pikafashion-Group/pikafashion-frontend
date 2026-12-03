@@ -1,6 +1,6 @@
 ﻿import { useEffect, useState } from "react";
 
-const MOBILE_BREAKPOINT = 1280; // xl breakpoint â€” matches PikaGestión sidebar's xl:translate-x-0
+const MOBILE_BREAKPOINT = 1280; // Punto de corte xl; coincide con xl:translate-x-0 de la barra lateral de PikaGestión.
 
 export function useIsMobile() {
   const [isMobile, setIsMobile] = useState<boolean | undefined>(undefined);

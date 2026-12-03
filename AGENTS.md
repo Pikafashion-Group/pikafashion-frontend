@@ -1,6 +1,6 @@
-# AGENTS.md — TailAdmin React
+# AGENTS.md — PikaGestión
 
-React 19 admin dashboard template: Vite 8 · TypeScript ~6 · Tailwind CSS v4 · React Router 8 · Base UI · react-i18next. Client-only SPA with no backend, auth, or global store.
+PikaGestión administrative frontend: Vite 8 · TypeScript ~6 · Tailwind CSS v4 · React Router 8 · Base UI · react-i18next. Client-only SPA.
 
 ## Commands
 
@@ -33,8 +33,8 @@ src/
 ├── pages/{main,others,support}/<feature>/   # Route features (categories only, see below)
 ├── contexts/            # ThemeProvider / useTheme only
 ├── hooks/<hook-name>.ts # Custom hooks
-├── i18n/                # i18next setup, hooks, locales (routing.ts), language metadata
-├── messages/{en,ar,es,de}.json
+├── i18n/                # i18next setup and fixed Spanish locale
+├── messages/es.json
 ├── icons/               # Shared SVG components + barrel; flag-*.svg via `?react`
 └── utils/               # cn(), get-initials
 ```
@@ -56,7 +56,7 @@ Path alias: `@/*` → `src/*`.
 2. Colocate page-only components, `data.ts`, `types.ts`, `schema.ts` in that folder. Do not create `src/components/<feature>/`.
 3. Add `PageMeta` (`@/components/shared/page-meta`); inner pages usually add `PageBreadcrumb` too.
 4. Register the route in `App.tsx` under the right layout.
-5. For navigation, add an entry to `components/layout/app-layout/sidebar/data.tsx` **and** its label key `sidebar.items.<key>` to all four message files. Active matching is exact-path, except a prefix match for `/ai-settings`.
+5. For navigation, add an entry to `components/layout/app-layout/sidebar/data.tsx` **and** its label key `sidebar.items.<key>` to `messages/es.json`. Active matching is exact-path, except a prefix match for `/ai-settings`.
 
 ## Components and State
 
@@ -74,14 +74,14 @@ Path alias: `@/*` → `src/*`.
 ## i18n
 
 - Never reinitialize i18next (`src/i18n/config.ts`; provider mounted once in `main.tsx`).
-- Locales `en` (fallback), `ar` (RTL), `es`, `de`. **Every new user-facing string goes into all four `src/messages/*.json` files.** ICU syntax for interpolation/plurals.
+- Spanish (`es`) is the only supported locale. **Every new user-facing string goes into `src/messages/es.json`.** ICU syntax for interpolation/plurals.
 - Use wrappers from `@/i18n`:
 
   ```tsx
   const t = useTranslations("feature.namespace");
   ```
 
-  `getTranslations` outside components, `useLocale` / `useChangeLocale` for locale. There is no `useLanguage`.
+  `getTranslations` outside components and `useLocale` for the fixed Spanish locale.
 
 - Some legacy demo text is hardcoded. Don't copy that; translate new or touched UI.
 

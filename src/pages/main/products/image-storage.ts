@@ -8,7 +8,7 @@ interface StoredImage {
   createdAt: string;
 }
 
-/** Storage adapter boundary: the image backend can be replaced without changing product records or UI. */
+/** Límite del adaptador de almacenamiento: el servicio de imágenes puede reemplazarse sin cambiar los registros ni la interfaz de productos. */
 export interface ProductImageStorageAdapter {
   put(image: StoredImage): Promise<void>;
   get(id: string): Promise<StoredImage | null>;
