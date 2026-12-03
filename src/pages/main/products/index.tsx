@@ -11,6 +11,7 @@ import { getCategoryKey, normalizeCategories } from "./category-utils";
 import { saveCatalog, useProductCatalog } from "./storage";
 import ProductDetailsDialog from "./product-details-dialog";
 import ProductFormDialog from "./product-form-dialog";
+import ProductCatalogs from "./product-catalogs";
 import ProductImage from "./product-image";
 import { deleteProductImage, saveProductImage } from "./image-storage";
 import type { Product, ProductFormValues, ProductStatus } from "./types";
@@ -214,6 +215,8 @@ export default function ProductsPage() {
           {visibleProducts.length} {visibleProducts.length === 1 ? "producto" : "productos"} {visibleProducts.length !== products.length && `de ${products.length}`}
         </div>
       </section>
+
+      <ProductCatalogs />
 
       <ProductFormDialog
         key={`${editingProduct?.id ?? "new"}-${formSession}`}

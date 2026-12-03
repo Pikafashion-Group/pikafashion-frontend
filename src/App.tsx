@@ -29,7 +29,6 @@ export default function App() {
         <Route path="/products" element={<ProductsPage />} />
         <Route path="/inventory" element={<InventoryPage />} />
         <Route path="/orders" element={<BusinessModule title="Pedidos" description="Da seguimiento a los pedidos de clientes." />} />
-        <Route path="/supplier-purchases" element={<BusinessModule title="Compras a proveedores" description="Organiza las compras y la información de proveedores." />} />
 
         {/* Others Page */}
         <Route path="/profile" element={<MyProfilePage />} />
