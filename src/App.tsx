@@ -1,9 +1,9 @@
 import AppLayout from "@/components/layout/app-layout";
 import CalendarPage from "@/pages/main/calendar";
 import EcommercePage from "@/pages/main/dashboard/ecommerce";
-import BusinessModule from "@/pages/main/business-module";
 import ProductsPage from "@/pages/main/products";
 import InventoryPage from "@/pages/main/inventory";
+import OrdersPage from "@/pages/main/orders";
 import FormElementsPage from "@/pages/main/forms/form-elements";
 import { BlankPage, Error404Page } from "@/pages/main/pages";
 import SettingsPage, { MyProfilePage } from "@/pages/main/profile";
@@ -28,7 +28,7 @@ export default function App() {
         <Route index element={<EcommercePage />} />
         <Route path="/products" element={<ProductsPage />} />
         <Route path="/inventory" element={<InventoryPage />} />
-        <Route path="/orders" element={<BusinessModule title="Pedidos" description="Da seguimiento a los pedidos de clientes." />} />
+        <Route path="/orders" element={<OrdersPage />} />
 
         {/* Otras páginas */}
         <Route path="/profile" element={<MyProfilePage />} />
